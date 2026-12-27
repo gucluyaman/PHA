@@ -35,6 +35,7 @@ export class MortalityChart
 
     this.resizeObserver = new ResizeObserver(() => {
       this.chart?.resize();
+      this.updateChart();
     });
 
     this.resizeObserver.observe(this.chartElement.nativeElement);
@@ -128,6 +129,8 @@ export class MortalityChart
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
     ];
 
+    const isMobile = window.innerWidth <= 768;
+
     this.chart.setOption({
       animation: false,
 
@@ -169,41 +172,49 @@ export class MortalityChart
       },
 
       legend: {
-        top: 25,
-        right: 20,
-        orient: 'horizontal',
+    ...(isMobile
+        ? {
+            bottom: 5,
+            left: 'center',
+            orient: 'horizontal',
+        }
+        : {
+            top: 25,
+            right: 20,
+            orient: 'horizontal',
+        }),
+    icon: 'roundRect',
+    itemWidth: isMobile ? 22 : 30,
+    itemHeight: 4,
+    itemGap: isMobile ? 10 : 14,
+    textStyle: {
+        color: '#64748b',
+        fontSize: isMobile ? 14 : 16,
+    },
+    data: [
+        {
+        name: '2017–2019 range',
         icon: 'roundRect',
-        itemWidth: 30,
-        itemHeight: 4,
-        itemGap: 14,
-        textStyle: {
-            color: '#64748b',
-            fontSize: 16,
+        itemStyle: {
+            color: 'rgba(100, 116, 139, 0.38)',
         },
-        data: [
-            {
-                name: '2017–2019 range',
-                icon: 'roundRect',
-                itemStyle: {
-                color: 'rgba(100, 116, 139, 0.38)',
-                },
-            },
-            ...analysis.yearlyLines.map((line) => ({
-                name: String(line.year),
-                icon: 'roundRect',
-                itemStyle: {
-                color: yearColors[line.year] ?? '#64748b',
-                },
-            })),
-        ],
+        },
+        ...analysis.yearlyLines.map((line) => ({
+        name: String(line.year),
+        icon: 'roundRect',
+        itemStyle: {
+            color: yearColors[line.year] ?? '#64748b',
+        },
+        })),
+    ],
     },
 
       grid: {
-        left: 55,
-        right: 25,
-        top: 60,
-        bottom: 45,
-      },
+        left: isMobile ? 45 : 55,
+        right: isMobile ? 15 : 25,
+        top: isMobile ? 15 : 60,
+        bottom: isMobile ? 65 : 45,
+    },
 
       xAxis: {
         type: 'category',
@@ -213,18 +224,27 @@ export class MortalityChart
           lineStyle: { color: '#e2e8f0' },
         },
         axisTick: {
-            show: true,
-            interval: (index: number, value: string) => value.endsWith('-01'),
+        show: true,
+        interval: (index: number, value: string) => {
+            if (!value.endsWith('-01')) return false;
+            const month = Number(value.split('-')[0]);
+            return isMobile ? month % 2 === 1 : true;
+        },
         },
         axisLabel: {
             color: '#64748b',
+            fontSize: isMobile ? 13 : 12,
             interval: 0,
             formatter: (value: string) => {
                 const [month, date] = value.split('-');
 
-                return date === '01'
-                ? monthNames[Number(month) - 1]
-                : '';
+                if (date !== '01') return '';
+
+                const monthNumber = Number(month);
+
+                if (isMobile && monthNumber % 2 === 0) return '';
+
+                return monthNames[monthNumber - 1];
             },
         },
       },
