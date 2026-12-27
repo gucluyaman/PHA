@@ -64,43 +64,59 @@
   </div>
 </section>
 
-    <section class="city-selector-section" id="cities" aria-label="Select city">
-      <div class="city-grid">
+    
+<section class="city-selector-section" id="cities" aria-label="Select city">
 
-        <article
-          class="city-card combined-card"
-          [class.selected]="selectedView() === 'Combined Mortality'"
-          (click)="selectView('Combined Mortality')"
-          (keydown.enter)="selectView('Combined Mortality')"
-          (keydown.space)="selectView('Combined Mortality')"
-          role="button"
-          tabindex="0"
-          [attr.aria-pressed]="selectedView() === 'Combined Mortality'"
-        >
-          <div class="city-card-top">
-            <h3>Combined Mortality</h3>
-          </div>
-        </article>
+  <!-- Desktop city cards -->
+  <div class="city-grid desktop-city-grid">
 
-        @for (city of cities; track city) {
-          <article
-            class="city-card"
-            [class.selected]="selectedView() === city"
-            (click)="selectView(city)"
-            (keydown.enter)="selectView(city)"
-            (keydown.space)="selectView(city)"
-            role="button"
-            tabindex="0"
-            [attr.aria-pressed]="selectedView() === city"
-          >
-            <div class="city-card-top">
-              <h3>{{ city }}</h3>
-            </div>
-          </article>
-        }
-
+    <article
+      class="city-card combined-card"
+      [class.selected]="selectedView() === 'Combined Mortality'"
+      (click)="selectView('Combined Mortality')"
+      role="button"
+      tabindex="0"
+      [attr.aria-pressed]="selectedView() === 'Combined Mortality'"
+    >
+      <div class="city-card-top">
+        <h3>Combined Mortality</h3>
       </div>
-    </section>
+    </article>
+
+    @for (city of cities; track city) {
+      <article
+        class="city-card"
+        [class.selected]="selectedView() === city"
+        (click)="selectView(city)"
+        role="button"
+        tabindex="0"
+        [attr.aria-pressed]="selectedView() === city"
+      >
+        <div class="city-card-top">
+          <h3>{{ city }}</h3>
+        </div>
+      </article>
+    }
+
+  </div>
+
+  <!-- Mobile city dropdown -->
+  <div class="mobile-city-select">
+    <label for="city-select">Select location</label>
+    <select
+      id="city-select"
+      [value]="selectedView()"
+      (change)="selectView($any($event.target).value)"
+    >
+      <option value="Combined Mortality">Combined Mortality</option>
+      @for (city of cities; track city) {
+        <option [value]="city">{{ city }}</option>
+      }
+    </select>
+  </div>
+
+</section>
+
 
     <section class="panel overview-panel">
       <div class="panel-heading">

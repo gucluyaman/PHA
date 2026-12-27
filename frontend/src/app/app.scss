@@ -971,3 +971,50 @@
     flex-shrink: 0;
   }
 }
+
+
+/* Mobile city selector */
+.mobile-city-select {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-city-grid {
+    display: none;
+  }
+
+  .mobile-city-select {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .mobile-city-select label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .mobile-city-select select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+    background: #fff;
+    color: #1e293b;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .city-selector-section .desktop-city-grid {
+    display: none !important;
+  }
+
+  .city-selector-section .mobile-city-select {
+    display: flex !important;
+  }
+}
+
+
