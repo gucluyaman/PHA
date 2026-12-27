@@ -80,19 +80,6 @@
           <div class="city-card-top">
             <h3>Combined Mortality</h3>
           </div>
-
-          <div class="city-sparkline">
-            <svg viewBox="0 0 180 34" preserveAspectRatio="none">
-              <path
-                [attr.d]="miniChartPaths()['Combined Mortality']"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
         </article>
 
         @for (city of cities; track city) {
@@ -108,19 +95,6 @@
           >
             <div class="city-card-top">
               <h3>{{ city }}</h3>
-            </div>
-
-            <div class="city-sparkline">
-              <svg viewBox="0 0 180 34" preserveAspectRatio="none">
-                <path
-                  [attr.d]="miniChartPaths()[city]"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
             </div>
           </article>
         }
