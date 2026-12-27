@@ -121,7 +121,9 @@
     <section class="panel overview-panel">
       <div class="panel-heading">
         <div>
-          <h2>{{ selectedView() }} mortality trend</h2>
+          <h2>{{ selectedView() === 'Combined Mortality'
+            ? 'Combined Trend'
+            : selectedView() + ' Mortality Trend' }}</h2>
           <p class="panel-description">
             Daily data is presented as 7-day moving averages. Hover over a year to highlight its trend. Click to show or hide its data.
           </p>

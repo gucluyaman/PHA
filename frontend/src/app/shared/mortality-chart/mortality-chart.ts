@@ -186,7 +186,9 @@ export class MortalityChart
     icon: 'roundRect',
     itemWidth: isMobile ? 22 : 30,
     itemHeight: 4,
-    itemGap: isMobile ? 10 : 14,
+    itemGap: isMobile
+    ? (window.innerHeight > window.innerWidth ? 16 : 10)
+    : 14,
     textStyle: {
         color: '#64748b',
         fontSize: isMobile ? 14 : 16,
@@ -214,7 +216,7 @@ export class MortalityChart
         right: isMobile ? 15 : 25,
         top: isMobile ? 15 : 60,
         bottom: isMobile
-            ? (window.innerHeight > window.innerWidth ? 115 : 65)
+            ? (window.innerHeight > window.innerWidth ? 130 : 65)
             : 45,
     },
 
