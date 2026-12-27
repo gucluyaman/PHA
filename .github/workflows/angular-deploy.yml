@@ -35,7 +35,7 @@ jobs:
 
       - name: Build Angular
         working-directory: frontend
-        run: npx ng build --configuration production --base-href /PHA/
+        run: npx ng build --configuration production --base-href //Public-Health-Analytics/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
