@@ -59,6 +59,7 @@ export class MortalityChart
     }
 
     const analysis = this.analysis;
+    
     const days = analysis.referenceBand.map((point) => point.day);
 
     const lowerValues = analysis.referenceBand.map(
@@ -130,8 +131,6 @@ export class MortalityChart
     this.chart.setOption({
       animation: false,
 
-      color: Object.values(yearColors),
-
       tooltip: {
         trigger: 'axis',
         backgroundColor: '#ffffff',
@@ -170,7 +169,7 @@ export class MortalityChart
       },
 
       legend: {
-        top: 15,
+        top: 25,
         right: 20,
         orient: 'horizontal',
         icon: 'roundRect',
@@ -179,19 +178,31 @@ export class MortalityChart
         itemGap: 14,
         textStyle: {
             color: '#64748b',
-            fontSize: 13,
+            fontSize: 16,
         },
         data: [
-            '2017–2019 range',
-            ...analysis.yearlyLines.map((line) => String(line.year)),
+            {
+                name: '2017–2019 range',
+                icon: 'roundRect',
+                itemStyle: {
+                color: 'rgba(100, 116, 139, 0.38)',
+                },
+            },
+            ...analysis.yearlyLines.map((line) => ({
+                name: String(line.year),
+                icon: 'roundRect',
+                itemStyle: {
+                color: yearColors[line.year] ?? '#64748b',
+                },
+            })),
         ],
     },
 
       grid: {
         left: 55,
         right: 25,
-        top: 45,
-        bottom: 75,
+        top: 60,
+        bottom: 45,
       },
 
       xAxis: {
@@ -218,9 +229,40 @@ export class MortalityChart
         },
       },
 
-      yAxis: {
+     yAxis: {
         type: 'value',
         scale: true,
+
+        breaks:
+          analysis.city === 'Combined Mortality'
+            ? [
+                {
+                  start: 450,
+                  end: 2150,
+                  gap: '5%',
+                  expandOnClick: true,
+                },
+              ]
+            : analysis.city === 'Gaziantep'
+              ? [
+                  {
+                    start: 65,
+                    end: 140,
+                    gap: '5%',
+                    expandOnClick: true,
+                  },
+                ]
+              : analysis.city === 'Kahramanmaraş'
+                ? [
+                    {
+                      start: 60,
+                      end: 1900,
+                      gap: '5%',
+                      expandOnClick: true,
+                    },
+                  ]
+                : [],
+
         axisLabel: {
           color: '#64748b',
         },

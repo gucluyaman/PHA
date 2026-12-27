@@ -30,35 +30,33 @@ function getCalendarDays(): string[] {
 
   for (let month = 1; month <= 12; month++) {
     const date = new Date(Date.UTC(2021, month, 0));
-    const daysInMonth = date.getUTCDate();
 
-    for (let day = 1; day <= daysInMonth; day++) {
-      const monthText = String(month).padStart(2, '0');
-      const dayText = String(day).padStart(2, '0');
-
-      days.push(`${monthText}-${dayText}`);
+    for (let day = 1; day <= date.getUTCDate(); day++) {
+      days.push(
+        `${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+      );
     }
   }
 
   return days;
 }
 
-export function analyzeCityMortality(
-  records: DailyDeath[],
-  city: string,
+function analyzeDailySeries(
+  dailyRecords: DailyDeath[],
+  label: string,
 ): CityMortalityAnalysis {
   const calendarDays = getCalendarDays();
 
-  const cityRecords = records
-    .filter((record) => record.city === city)
-    .sort((a, b) => a.date.localeCompare(b.date));
+  const sortedRecords = [...dailyRecords].sort((a, b) =>
+    a.date.localeCompare(b.date),
+  );
 
   // Calculate trailing 7-day moving averages.
   // February 29 is included in the calculation.
   const movingAverages = new Map<string, number>();
 
-  for (let i = 6; i < cityRecords.length; i++) {
-    const window = cityRecords.slice(i - 6, i + 1);
+  for (let i = 6; i < sortedRecords.length; i++) {
+    const window = sortedRecords.slice(i - 6, i + 1);
 
     const firstDate = Date.parse(`${window[0].date}T00:00:00Z`);
     const lastDate = Date.parse(`${window[6].date}T00:00:00Z`);
@@ -75,7 +73,7 @@ export function analyzeCityMortality(
       0,
     );
 
-    movingAverages.set(cityRecords[i].date, total / 7);
+    movingAverages.set(window[6].date, total / 7);
   }
 
   // Build the 2017–2019 reference band.
@@ -94,7 +92,7 @@ export function analyzeCityMortality(
   // Build one line for each year from 2020 onwards.
   const availableYears = [
     ...new Set(
-      cityRecords
+      sortedRecords
         .map((record) => Number(record.date.slice(0, 4)))
         .filter((year) => year >= 2020),
     ),
@@ -109,9 +107,57 @@ export function analyzeCityMortality(
   }));
 
   return {
-    city,
+    city: label,
     referenceYears: REFERENCE_YEARS,
     referenceBand,
     yearlyLines,
   };
+}
+
+export function analyzeCityMortality(
+  records: DailyDeath[],
+  city: string,
+): CityMortalityAnalysis {
+  const cityRecords = records.filter((record) => record.city === city);
+
+  return analyzeDailySeries(cityRecords, city);
+}
+
+export function analyzeCombinedMortality(
+  records: DailyDeath[],
+  cities: string[],
+): CityMortalityAnalysis {
+  const recordsByDate = new Map<string, Map<string, number>>();
+
+  for (const record of records) {
+    if (!cities.includes(record.city)) {
+      continue;
+    }
+
+    if (!recordsByDate.has(record.date)) {
+      recordsByDate.set(record.date, new Map<string, number>());
+    }
+
+    recordsByDate.get(record.date)!.set(record.city, record.deaths);
+  }
+
+  // Include a date only when every selected city has a record.
+  const combinedRecords: DailyDeath[] = [];
+
+  for (const [date, cityDeaths] of recordsByDate) {
+    if (cities.every((city) => cityDeaths.has(city))) {
+      const totalDeaths = cities.reduce(
+        (sum, city) => sum + cityDeaths.get(city)!,
+        0,
+      );
+
+      combinedRecords.push({
+        city: 'Combined Mortality',
+        date,
+        deaths: totalDeaths,
+      });
+    }
+  }
+
+  return analyzeDailySeries(combinedRecords, 'Combined Mortality');
 }
