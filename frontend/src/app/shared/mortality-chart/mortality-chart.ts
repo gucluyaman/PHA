@@ -174,7 +174,7 @@ export class MortalityChart
       legend: {
     ...(isMobile
         ? {
-            bottom: 5,
+            bottom: window.innerHeight > window.innerWidth ? 10 : 5,
             left: 'center',
             orient: 'horizontal',
         }
@@ -209,11 +209,13 @@ export class MortalityChart
     ],
     },
 
-      grid: {
+    grid: {
         left: isMobile ? 45 : 55,
         right: isMobile ? 15 : 25,
         top: isMobile ? 15 : 60,
-        bottom: isMobile ? 65 : 45,
+        bottom: isMobile
+            ? (window.innerHeight > window.innerWidth ? 115 : 65)
+            : 45,
     },
 
       xAxis: {
