@@ -108,6 +108,16 @@ export class App implements OnInit {
   protected readonly error = signal<string | null>(null);
 
   protected readonly selectedView = signal('Combined Mortality');
+  protected readonly language = signal<'en' | 'tr'>(
+    typeof navigator !== 'undefined' &&
+    navigator.language.toLowerCase().startsWith('tr')
+      ? 'tr'
+      : 'en',
+  );
+
+  protected toggleLanguage(): void {
+    this.language.update((current) => current === 'en' ? 'tr' : 'en');
+  }
 
   protected readonly totalDeaths = computed(() =>
     this.records().reduce((sum, record) => sum + record.deaths, 0),

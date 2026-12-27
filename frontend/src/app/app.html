@@ -1,142 +1,117 @@
-
 <div class="app-shell">
-  <!--
-  FUTURE FEATURE: Sidebar navigation
-  Temporarily disabled while PHA is presented as a single-page
-  mortality analytics dashboard.
-  Keep navigation items, icons and About section for future use.
-
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-mark">P</div>
-      <div class="brand-copy">
-        <strong>PHA</strong>
-        <span>Public Health Analytics</span>
-      </div>
-    </div>
-
-    <div class="nav-label">WORKSPACE</div>
-    <nav class="navigation">
-      <a class="nav-item active" href="#overview">
-        <span class="nav-icon">▦</span>
-        <span>Overview</span>
-      </a>
-      <a class="nav-item" href="#cities">
-        <span class="nav-icon">⌖</span>
-        <span>City Statistics</span>
-      </a>
-      <a class="nav-item" href="#methodology">
-        <span class="nav-icon">▤</span>
-        <span>Methodology & Data</span>
-      </a>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <div class="sidebar-note">
-        <div class="note-icon">i</div>
-        <div>
-          <strong>About this platform</strong>
-          <p>Exploring daily mortality trends across selected cities in Türkiye.</p>
-        </div>
-      </div>
-      <div class="sidebar-footer">PHA <span>·</span> 2026</div>
-    </div>
-  </aside>
--->
   <main class="main-content" id="overview">
     <section class="page-heading">
-  <div>
-    <div class="eyebrow page-brand">
-      <span class="brand-mark">PHA</span>
-      <span>PUBLIC HEALTH ANALYTICS</span>
-    </div>
-
-    <h1>Mortality Overview</h1>
-    <p class="page-description">
-      Daily mortality data from six selected cities in Türkiye.
-    </p>
-  </div>
-
-  <div class="updated-label">
-    <span class="updated-icon">◷</span>
-    <span>Latest data</span>
-    <strong>22 December 2026</strong>
-  </div>
-</section>
-
-    
-<section class="city-selector-section" id="cities" aria-label="Select city">
-
-  <!-- Desktop city cards -->
-  <div class="city-grid desktop-city-grid">
-
-    <article
-      class="city-card combined-card"
-      [class.selected]="selectedView() === 'Combined Mortality'"
-      (click)="selectView('Combined Mortality')"
-      role="button"
-      tabindex="0"
-      [attr.aria-pressed]="selectedView() === 'Combined Mortality'"
-    >
-      <div class="city-card-top">
-        <h3>Combined Mortality</h3>
-      </div>
-    </article>
-
-    @for (city of cities; track city) {
-      <article
-        class="city-card"
-        [class.selected]="selectedView() === city"
-        (click)="selectView(city)"
-        role="button"
-        tabindex="0"
-        [attr.aria-pressed]="selectedView() === city"
-      >
-        <div class="city-card-top">
-          <h3>{{ city }}</h3>
+      <div>
+        <div class="eyebrow page-brand">
+          <span class="brand-mark">PHA</span>
+          <span>PUBLIC HEALTH ANALYTICS</span>
         </div>
-      </article>
-    }
 
-  </div>
+        <h1>{{ language() === 'tr' ? 'Ölüm Verilerine Genel Bakış' : 'Mortality Overview' }}</h1>
+        <p class="page-description">
+          {{ language() === 'tr'
+            ? 'Türkiye’de seçilmiş illere ait günlük ölüm verileri.'
+            : 'Daily mortality data from selected cities in Türkiye.' }}
+        </p>
+      </div>
 
-  <!-- Mobile city dropdown -->
-  <div class="mobile-city-select">
-    <label for="city-select">Select location</label>
-    <select
-      id="city-select"
-      [value]="selectedView()"
-      (change)="selectView($any($event.target).value)"
-    >
-      <option value="Combined Mortality">Combined Mortality</option>
-      @for (city of cities; track city) {
-        <option [value]="city">{{ city }}</option>
-      }
-    </select>
-  </div>
+      <div class="heading-right">
+        <div class="language-switch" aria-label="Language selection">
+          <button
+            type="button"
+            [class.active]="language() === 'en'"
+            (click)="language.set('en')">EN</button>
+          <span>|</span>
+          <button
+            type="button"
+            [class.active]="language() === 'tr'"
+            (click)="language.set('tr')">TR</button>
+        </div>
 
-</section>
+        <div class="updated-label">
+          <span class="updated-icon">◷</span>
+          <span>{{ language() === 'tr' ? 'Son veri' : 'Latest data' }}</span>
+          <strong> {{ language() === 'tr' ? '22 Aralık 2026' : '22 December 2026' }}</strong>
+        </div>
+      </div>
+    </section>
 
+    <section class="city-selector-section" id="cities"
+      [attr.aria-label]="language() === 'tr' ? 'İl seçimi' : 'Select city'">
+
+      <div class="city-grid desktop-city-grid">
+        <article
+          class="city-card combined-card"
+          [class.selected]="selectedView() === 'Combined Mortality'"
+          (click)="selectView('Combined Mortality')"
+          role="button"
+          tabindex="0"
+          [attr.aria-pressed]="selectedView() === 'Combined Mortality'">
+          <div class="city-card-top">
+            <h3>{{ language() === 'tr' ? 'Toplam Ölümler' : 'Total Deaths' }}</h3>
+          </div>
+        </article>
+
+        @for (city of cities; track city) {
+          <article
+            class="city-card"
+            [class.selected]="selectedView() === city"
+            (click)="selectView(city)"
+            role="button"
+            tabindex="0"
+            [attr.aria-pressed]="selectedView() === city">
+            <div class="city-card-top">
+              <h3>{{ city }}</h3>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="mobile-city-select">
+        <label for="city-select">
+          {{ language() === 'tr' ? 'İl seçin' : 'Select location' }}
+        </label>
+        <select
+          id="city-select"
+          [value]="selectedView()"
+          (change)="selectView($any($event.target).value)">
+          <option value="Combined Mortality">
+            {{ language() === 'tr' ? 'Birleşik Ölüm Verileri' : 'Combined Mortality' }}
+          </option>
+          @for (city of cities; track city) {
+            <option [value]="city">{{ city }}</option>
+          }
+        </select>
+      </div>
+    </section>
 
     <section class="panel overview-panel">
       <div class="panel-heading">
         <div>
-          <h2>{{ selectedView() === 'Combined Mortality'
-            ? 'Combined Trend'
-            : selectedView() + ' Mortality Trend' }}</h2>
+          <h2>
+            @if (selectedView() === 'Combined Mortality') {
+              {{ language() === 'tr' ? 'Toplam Ölümler' : 'Total Deaths' }}
+            } @else {
+              {{ selectedView() }} {{ language() === 'tr' ? 'Ölümleri' : 'Deaths' }}
+            }
+          </h2>
           <p class="panel-description">
-            Daily data is presented as 7-day moving averages. Hover over a year to highlight its trend. Click to show or hide its data.
+            {{ language() === 'tr'
+              ? 'Günlük ölüm sayıları 7 günlük hareketli ortalamalar şeklinde gösterilmektedir. Bir yılın çizgisini tek başına görmek için fare imlecini yılın üzerine getirin. Çizgiyi gizlemek veya yeniden göstermek için üzerine tıklayın.'
+              : 'Daily data is presented as 7-day moving averages. Hover over a year to highlight its line. Click to show or hide its data.' }}
           </p>
         </div>
       </div>
 
       @if (loading()) {
         <div class="chart-empty">
-          <strong>Loading mortality data...</strong>
+          <strong>
+            {{ language() === 'tr' ? 'Ölüm verileri yükleniyor...' : 'Loading mortality data...' }}
+          </strong>
         </div>
       } @else if (error()) {
         <div class="chart-empty">
-          <strong>{{ error() }}</strong>
+           {{ language() === 'tr' ? 'Ölüm verileri yüklenemedi.' : 'Could not load mortality data.' }}
         </div>
       } @else {
         <app-mortality-chart [analysis]="selectedAnalysis()" />
@@ -146,18 +121,25 @@
     <section class="methodology-panel" id="methodology">
       <div class="method-icon">⌘</div>
       <div class="method-copy">
-        <div class="section-kicker">TRANSPARENCY</div>
-        <h2>Data Sources & Methodology</h2>
+        <div class="section-kicker">
+          {{ language() === 'tr' ? 'ŞEFFAFLIK' : 'TRANSPARENCY' }}
+        </div>
+        <h2>
+          {{ language() === 'tr' ? 'Veri Kaynakları ve Yöntem' : 'Data Sources & Methodology' }}
+        </h2>
         <p>
-          Daily mortality records are sourced from official municipal systems and public service platforms in Türkiye, including e-Government services and municipal websites. The collected data are processed, validated and analyzed to examine mortality trends across six selected cities.
+          {{ language() === 'tr'
+            ? 'Günlük ölüm verileri e-Devlet ve belediyelerin internet sitelerinden elde edilmektedir. Toplanan veriler, seçili illerdeki ölüm sayılarını incelemek amacıyla işlenmekte, doğrulanmakta ve analiz edilmektedir.'
+            : 'Daily mortality data is obtained from e-Government services and municipal websites. The collected data is processed, validated and analyzed to examine mortality figures in the selected cities.' }}
         </p>
       </div>
-      <!--a class="method-link" href="#methodology">Explore methodology <span>→</span></a-->
     </section>
 
     <footer class="page-footer">
       <span>PHA – Public Health Analytics</span>
-      <span>Historical mortality data · Türkiye</span>
+      <span>
+        {{ language() === 'tr' ? 'Geçmiş dönem ölüm verileri · Türkiye' : 'Historical mortality data · Türkiye' }}
+      </span>
     </footer>
   </main>
 </div>
