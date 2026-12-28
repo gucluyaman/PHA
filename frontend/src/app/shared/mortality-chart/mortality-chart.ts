@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   Input,
@@ -24,11 +25,39 @@ export class MortalityChart
 {
   @Input() analysis: CityMortalityAnalysis | null = null;
 
+  constructor(private cdr: ChangeDetectorRef) {}
+
   @ViewChild('chartElement')
   private chartElement!: ElementRef<HTMLDivElement>;
 
   private chart: echarts.ECharts | null = null;
   private resizeObserver: ResizeObserver | null = null;
+
+  visibleYears = new Set<number>();
+
+private initializedYears = false;
+private knownYears = new Set<number>();
+
+  readonly yearColors: Record<number, string> = {
+    2015: '#8fa3bf',
+    2016: '#a8b5c7',
+    2017: '#8c9aaf',
+    2018: '#b3a2c7',
+    2019: '#c4a6b5',
+    2020: '#b8c2d1',
+    2021: '#b9a8d8',
+    2022: '#d9afc2',
+    2023: '#d8c29c',
+    2024: '#9fcac2',
+    2025: '#9db9df',
+    2026: '#e53935',
+  };
+
+  get sortedYearlyLines() {
+    return [...(this.analysis?.yearlyLines ?? [])].sort(
+      (a, b) => b.year - a.year,
+    );
+  }
 
   ngAfterViewInit(): void {
     this.chart = echarts.init(this.chartElement.nativeElement);
@@ -54,13 +83,74 @@ export class MortalityChart
     this.chart?.dispose();
   }
 
+  isYearVisible(year: number): boolean {
+    return this.visibleYears.has(year);
+  }
+
+  getYearColor(year: number): string {
+    return this.yearColors[year] ?? '#64748b';
+  }
+
+  toggleYear(year: number, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+
+    if (checked) {
+      this.visibleYears.add(year);
+    } else {
+      this.visibleYears.delete(year);
+    }
+
+    this.updateChart();
+  }
+
+  private syncVisibleYears(): void {
+  if (!this.analysis) {
+    return;
+  }
+
+  const availableYears = new Set(
+    this.analysis.yearlyLines.map((line) => line.year),
+  );
+
+  if (!this.initializedYears) {
+    // Initially show all available years.
+    for (const year of availableYears) {
+      this.visibleYears.add(year);
+    }
+
+    this.initializedYears = true;
+  } else {
+    // Remove years that are no longer available.
+    for (const year of this.visibleYears) {
+      if (!availableYears.has(year)) {
+        this.visibleYears.delete(year);
+      }
+    }
+
+    // Newly available years are visible by default.
+    for (const year of availableYears) {
+      if (!this.knownYears.has(year)) {
+        this.visibleYears.add(year);
+      }
+    }
+  }
+
+  this.knownYears = availableYears;
+}
+
   private updateChart(): void {
     if (!this.chart || !this.analysis) {
       return;
     }
 
     const analysis = this.analysis;
+
+    this.syncVisibleYears();
     
+    this.cdr.markForCheck();
+
+    this.visibleYears = new Set(this.visibleYears);
+
     const days = analysis.referenceBand.map((point) => point.day);
 
     const lowerValues = analysis.referenceBand.map(
@@ -72,16 +162,6 @@ export class MortalityChart
         ? point.max - point.min
         : null,
     );
-
-    const yearColors: Record<number, string> = {
-        2020: '#b8c2d1',
-        2021: '#b9a8d8',
-        2022: '#d9afc2',
-        2023: '#d8c29c',
-        2024: '#9fcac2',
-        2025: '#9db9df',
-        2026: '#e53935',
-};
 
     const series: echarts.SeriesOption[] = [
       {
@@ -110,13 +190,15 @@ export class MortalityChart
       ...analysis.yearlyLines.map((line) => ({
         name: String(line.year),
         type: 'line' as const,
-        data: line.points.map((point) => point.value),
+        data: this.visibleYears.has(line.year)
+          ? line.points.map((point) => point.value)
+          : line.points.map(() => null),
         symbol: 'none' as const,
         smooth: false,
         connectNulls: false,
         lineStyle: {
           width: 2.5,
-          color: yearColors[line.year] ?? '#64748b',
+          color: this.getYearColor(line.year),
         },
         emphasis: {
           focus: 'series' as const,
@@ -160,6 +242,10 @@ export class MortalityChart
           }
 
           for (const line of analysis.yearlyLines) {
+            if (!this.visibleYears.has(line.year)) {
+              continue;
+            }
+
             const value = line.points[index]?.value;
 
             if (value !== null && value !== undefined) {
@@ -171,54 +257,12 @@ export class MortalityChart
         },
       },
 
-      legend: {
-    ...(isMobile
-        ? {
-            bottom: window.innerHeight > window.innerWidth ? 10 : 5,
-            left: 'center',
-            orient: 'horizontal',
-        }
-        : {
-            top: 25,
-            right: 20,
-            orient: 'horizontal',
-        }),
-    icon: 'roundRect',
-    itemWidth: isMobile ? 22 : 30,
-    itemHeight: 4,
-    itemGap: isMobile
-    ? (window.innerHeight > window.innerWidth ? 16 : 10)
-    : 14,
-    textStyle: {
-        color: '#64748b',
-        fontSize: isMobile ? 14 : 16,
-    },
-    data: [
-        {
-        name: '2017–2019 range',
-        icon: 'roundRect',
-        itemStyle: {
-            color: 'rgba(100, 116, 139, 0.38)',
-        },
-        },
-        ...analysis.yearlyLines.map((line) => ({
-        name: String(line.year),
-        icon: 'roundRect',
-        itemStyle: {
-            color: yearColors[line.year] ?? '#64748b',
-        },
-        })),
-    ],
-    },
-
-    grid: {
+      grid: {
         left: isMobile ? 45 : 55,
         right: isMobile ? 15 : 25,
-        top: isMobile ? 15 : 60,
-        bottom: isMobile
-            ? (window.innerHeight > window.innerWidth ? 130 : 65)
-            : 45,
-    },
+        top: 25,
+        bottom: 45,
+      },
 
       xAxis: {
         type: 'category',
@@ -228,32 +272,34 @@ export class MortalityChart
           lineStyle: { color: '#e2e8f0' },
         },
         axisTick: {
-        show: true,
-        interval: (index: number, value: string) => {
+          show: true,
+          interval: (index: number, value: string) => {
             if (!value.endsWith('-01')) return false;
+
             const month = Number(value.split('-')[0]);
+
             return isMobile ? month % 2 === 1 : true;
-        },
+          },
         },
         axisLabel: {
-            color: '#64748b',
-            fontSize: isMobile ? 13 : 12,
-            interval: 0,
-            formatter: (value: string) => {
-                const [month, date] = value.split('-');
+          color: '#64748b',
+          fontSize: isMobile ? 13 : 12,
+          interval: 0,
+          formatter: (value: string) => {
+            const [month, date] = value.split('-');
 
-                if (date !== '01') return '';
+            if (date !== '01') return '';
 
-                const monthNumber = Number(month);
+            const monthNumber = Number(month);
 
-                if (isMobile && monthNumber % 2 === 0) return '';
+            if (isMobile && monthNumber % 2 === 0) return '';
 
-                return monthNames[monthNumber - 1];
-            },
+            return monthNames[monthNumber - 1];
+          },
         },
       },
 
-     yAxis: {
+      yAxis: {
         type: 'value',
         scale: true,
 

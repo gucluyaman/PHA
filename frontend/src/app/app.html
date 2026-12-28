@@ -1,40 +1,42 @@
 <div class="app-shell">
   <main class="main-content" id="overview">
-    <section class="page-heading">
-      <div>
-        <div class="eyebrow page-brand">
-          <span class="brand-mark">PHA</span>
-          <span>PUBLIC HEALTH ANALYTICS</span>
-        </div>
-
-        <h1>{{ language() === 'tr' ? 'Ölüm Verilerine Genel Bakış' : 'Mortality Overview' }}</h1>
-        <p class="page-description">
-          {{ language() === 'tr'
-            ? 'Türkiye’de seçilmiş illere ait günlük ölüm verileri.'
-            : 'Daily mortality data from selected cities in Türkiye.' }}
-        </p>
+<section class="page-heading">
+  <div class="page-heading-content">
+    <div class="page-topbar">
+      <div class="eyebrow page-brand">
+        <span class="brand-mark">PHA</span>
+        <span>{{ language() === 'tr' ? 'HALK SAĞLIĞI VERİ ANALİZİ' : 'PUBLIC HEALTH ANALYTICS' }}</span>
       </div>
 
-      <div class="heading-right">
-        <div class="language-switch" aria-label="Language selection">
-          <button
-            type="button"
-            [class.active]="language() === 'en'"
-            (click)="language.set('en')">EN</button>
-          <span>|</span>
-          <button
-            type="button"
-            [class.active]="language() === 'tr'"
-            (click)="language.set('tr')">TR</button>
-        </div>
-
-        <div class="updated-label">
-          <span class="updated-icon">◷</span>
-          <span>{{ language() === 'tr' ? 'Son veri' : 'Latest data' }}</span>
-          <strong> {{ language() === 'tr' ? '22 Aralık 2026' : '22 December 2026' }}</strong>
-        </div>
+      <div class="language-switch" aria-label="Language selection">
+        <button
+          type="button"
+          [class.active]="language() === 'en'"
+          (click)="language.set('en')">EN</button>
+        <span>|</span>
+        <button
+          type="button"
+          [class.active]="language() === 'tr'"
+          (click)="language.set('tr')">TR</button>
       </div>
-    </section>
+    </div>
+
+    <h1>
+      {{ language() === 'tr'
+        ? 'Ölüm Verilerine Genel Bakış'
+        : 'Mortality Overview' }}
+    </h1>
+
+    <p class="page-description">
+      {{ language() === 'tr'
+        ? 'Türkiye’de seçilmiş illere ait günlük ölüm verileri.'
+        : 'Daily mortality data from selected cities in Türkiye.' }}
+      {{ language() === 'tr'
+        ? 'Günlük ölüm verileri e-Devlet ve belediyelerin internet sitelerinden elde edilmektedir. Toplanan veriler, seçili illerdeki ölüm sayılarını incelemek amacıyla işlenmekte, doğrulanmakta ve analiz edilmektedir.'
+        : 'Daily mortality data is obtained from e-Government services and municipal websites. The collected data is processed, validated and analyzed to examine mortality figures in the selected cities.' }}
+    </p>
+  </div>
+</section>
 
     <section class="city-selector-section" id="cities"
       [attr.aria-label]="language() === 'tr' ? 'İl seçimi' : 'Select city'">
@@ -99,6 +101,10 @@
             {{ language() === 'tr'
               ? 'Günlük ölüm sayıları 7 günlük hareketli ortalamalar şeklinde gösterilmektedir. Bir yılın çizgisini tek başına görmek için fare imlecini yılın üzerine getirin. Çizgiyi gizlemek veya yeniden göstermek için üzerine tıklayın.'
               : 'Daily data is presented as 7-day moving averages. Hover over a year to highlight its line. Click to show or hide its data.' }}
+            <span class="latest-data">
+              <span class="updated-icon">◷</span>
+              {{ language() === 'tr' ? 'Son veri: 22 Aralık 2026' : 'Latest data: 22 December 2026' }}
+            </span>
           </p>
         </div>
       </div>
