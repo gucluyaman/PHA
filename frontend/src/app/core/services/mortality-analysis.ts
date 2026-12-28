@@ -76,18 +76,32 @@ function analyzeDailySeries(
     movingAverages.set(window[6].date, total / 7);
   }
 
+  for (const day of ['02-21', '04-13']) {
+  console.log(
+    day,
+    REFERENCE_YEARS.map(year => ({
+      year,
+      value: movingAverages.get(`${year}-${day}`),
+    }))
+  );
+}
+
   // Build the 2017–2019 reference band.
   const referenceBand: ReferenceBandPoint[] = calendarDays.map((day) => {
-    const values = REFERENCE_YEARS
-      .map((year) => movingAverages.get(`${year}-${day}`))
-      .filter((value): value is number => value !== undefined);
+  const values = REFERENCE_YEARS
+    .map((year) => movingAverages.get(`${year}-${day}`))
+    .filter((value): value is number => value !== undefined);
 
-    return {
-      day,
-      min: values.length > 0 ? Math.min(...values) : null,
-      max: values.length > 0 ? Math.max(...values) : null,
-    };
-  });
+  if (values.length < 2) {
+    return { day, min: null, max: null };
+  }
+
+  return {
+    day,
+    min: Math.min(...values),
+    max: Math.max(...values),
+  };
+});
 
   // Build one line for each year from 2020 onwards.
   const availableYears = [

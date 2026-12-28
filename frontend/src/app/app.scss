@@ -86,7 +86,9 @@
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 
   &:hover {
     background: #f5f7fc;
@@ -160,10 +162,11 @@
 }
 
 .main-content {
-  width: calc(100% - 252px);
-  max-width: 1500px;
+  width: 100%;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 0 38px 28px;
+  box-sizing: border-box;
 }
 
 .topbar {
@@ -309,10 +312,22 @@
   border-radius: 8px;
   font-size: 16px;
 
-  &.blue { background: #edf3ff; color: #4a7ce0; }
-  &.teal { background: #e9f8f5; color: #35a991; }
-  &.violet { background: #f2efff; color: #8971d5; }
-  &.orange { background: #fff4e9; color: #e49a4e; }
+  &.blue {
+    background: #edf3ff;
+    color: #4a7ce0;
+  }
+  &.teal {
+    background: #e9f8f5;
+    color: #35a991;
+  }
+  &.violet {
+    background: #f2efff;
+    color: #8971d5;
+  }
+  &.orange {
+    background: #fff4e9;
+    color: #e49a4e;
+  }
 }
 
 .kpi-value {
@@ -465,7 +480,9 @@
   border-radius: 50%;
 }
 
-.legend-blue { background: #5484e7; }
+.legend-blue {
+  background: #5484e7;
+}
 
 .legend-note {
   color: #a2abba;
@@ -501,7 +518,9 @@
 
 .city-card {
   padding: 16px 17px 13px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
     transform: translateY(-2px);
@@ -547,12 +566,24 @@
   border-bottom: 1px solid #f0f2f6;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     opacity: 0.1;
     background: currentColor;
-    clip-path: polygon(0 75%, 12% 65%, 24% 72%, 36% 35%, 49% 52%, 61% 28%, 73% 45%, 86% 20%, 100% 32%, 100% 100%, 0 100%);
+    clip-path: polygon(
+      0 75%,
+      12% 65%,
+      24% 72%,
+      36% 35%,
+      49% 52%,
+      61% 28%,
+      73% 45%,
+      86% 20%,
+      100% 32%,
+      100% 100%,
+      0 100%
+    );
   }
 
   span {
@@ -560,17 +591,39 @@
     inset: 0;
     background: currentColor;
     opacity: 0.9;
-    clip-path: polygon(0 75%, 12% 65%, 24% 72%, 36% 35%, 49% 52%, 61% 28%, 73% 45%, 86% 20%, 100% 32%);
+    clip-path: polygon(
+      0 75%,
+      12% 65%,
+      24% 72%,
+      36% 35%,
+      49% 52%,
+      61% 28%,
+      73% 45%,
+      86% 20%,
+      100% 32%
+    );
     mask: linear-gradient(to bottom, transparent 0 0);
   }
 }
 
-.mini-blue { color: #5484e7; }
-.mini-teal { color: #39ae9a; }
-.mini-violet { color: #9278db; }
-.mini-orange { color: #e6a05a; }
-.mini-pink { color: #d779a0; }
-.mini-green { color: #69ad83; }
+.mini-blue {
+  color: #5484e7;
+}
+.mini-teal {
+  color: #39ae9a;
+}
+.mini-violet {
+  color: #9278db;
+}
+.mini-orange {
+  color: #e6a05a;
+}
+.mini-pink {
+  color: #d779a0;
+}
+.mini-green {
+  color: #69ad83;
+}
 
 .city-card-foot {
   display: flex;
@@ -610,7 +663,6 @@
   }
 
   p {
-    
     margin: 0;
     color: #8995a8;
     font-size: 14px;
@@ -640,10 +692,6 @@
   .sidebar {
     width: 220px;
     min-width: 220px;
-  }
-
-  .main-content {
-    width: calc(100% - 220px);
   }
 
   .kpi-grid {
@@ -685,12 +733,6 @@
     white-space: nowrap;
     font-size: 11px;
   }
-
-  .main-content {
-    width: 100%;
-    padding: 0 16px 24px;
-  }
-
   .topbar {
     height: 53px;
   }
@@ -762,7 +804,6 @@
     flex-direction: column;
   }
 }
-
 
 /* Chart with vertical city selector */
 
@@ -861,14 +902,13 @@
   }
 }
 
-
 .city-selector-section {
   margin-bottom: 22px;
 }
 
 .city-selector-section .city-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -892,6 +932,8 @@
 .city-selector-section .city-card-top {
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .city-selector-section .city-card h3 {
@@ -935,16 +977,8 @@
   }
 }
 
-
 .app-shell {
   display: block;
-}
-
-.main-content {
-  width: calc(100% - 252px);
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 0 38px 28px;
 }
 
 .topbar {
@@ -975,7 +1009,6 @@
     flex-shrink: 0;
   }
 }
-
 
 /* Mobile city selector */
 .mobile-city-select {
@@ -1026,27 +1059,38 @@
     height: 550px;
   }
 }
+.page-heading {
+  display: block;
+  padding: 24px 0 25px;
 
-.heading-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+  h1 {
+    margin: 8px 0 7px;
+    color: #1d2b45;
+    font-size: clamp(25px, 2.5vw, 31px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+  }
 }
 
-.heading-right {
+.page-topbar {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: flex-start;
-  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.page-brand {
+  margin-bottom: 0;
 }
 
 .language-switch {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 18px;
+  flex-shrink: 0;
+  font-size: 16px;
   color: #94a3b8;
 }
 
@@ -1065,22 +1109,64 @@
 }
 
 @media (max-width: 600px) {
-  .heading-right {
-    align-items: flex-start;
+  .page-heading {
+    padding: 18px 0 20px;
+  }
+
+  .page-topbar {
+    margin-bottom: 18px;
+  }
+
+  .page-brand {
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+  }
+
+  .page-brand .brand-mark {
+    width: 42px;
+    height: 25px;
+    font-size: 14px;
+  }
+
+  .language-switch {
+    font-size: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .page-heading h1 {
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  .page-description {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .panel-description {
+    font-size: 13px;
+    line-height: 1.45;
   }
 }
 
-.page-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 14px;
+:root {
+  --text-primary: #475569;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
 }
+@media (min-width: 769px) {
+  .page-description {
+    font-size: 15px;
+    line-height: 1.5;
+  }
 
-.latest-data {
-  display: inline;
-  margin-left: 8px;
-  font-size: 13px;
-  color: #64748b;
+  .panel-description {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+.city-selector-section .city-card h3 {
+  font-size: 14px;
+  white-space: nowrap;
 }

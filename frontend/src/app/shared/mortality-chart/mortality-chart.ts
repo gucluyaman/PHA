@@ -20,10 +20,9 @@ import type { CityMortalityAnalysis } from '../../core/services/mortality-analys
   templateUrl: './mortality-chart.html',
   styleUrl: './mortality-chart.scss',
 })
-export class MortalityChart
-  implements AfterViewInit, OnChanges, OnDestroy
-{
+export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
   @Input() analysis: CityMortalityAnalysis | null = null;
+  @Input() language: 'en' | 'tr' = 'en';
 
   constructor(private cdr: ChangeDetectorRef) {}
 
@@ -34,9 +33,10 @@ export class MortalityChart
   private resizeObserver: ResizeObserver | null = null;
 
   visibleYears = new Set<number>();
+  referenceVisible = true;
 
-private initializedYears = false;
-private knownYears = new Set<number>();
+  private initializedYears = false;
+  private knownYears = new Set<number>();
 
   readonly yearColors: Record<number, string> = {
     2015: '#8fa3bf',
@@ -54,9 +54,7 @@ private knownYears = new Set<number>();
   };
 
   get sortedYearlyLines() {
-    return [...(this.analysis?.yearlyLines ?? [])].sort(
-      (a, b) => b.year - a.year,
-    );
+    return [...(this.analysis?.yearlyLines ?? [])].sort((a, b) => b.year - a.year);
   }
 
   ngAfterViewInit(): void {
@@ -102,41 +100,42 @@ private knownYears = new Set<number>();
 
     this.updateChart();
   }
-
-  private syncVisibleYears(): void {
-  if (!this.analysis) {
-    return;
+  toggleReference(event: Event): void {
+    this.referenceVisible = (event.target as HTMLInputElement).checked;
+    this.updateChart();
   }
-
-  const availableYears = new Set(
-    this.analysis.yearlyLines.map((line) => line.year),
-  );
-
-  if (!this.initializedYears) {
-    // Initially show all available years.
-    for (const year of availableYears) {
-      this.visibleYears.add(year);
+  private syncVisibleYears(): void {
+    if (!this.analysis) {
+      return;
     }
 
-    this.initializedYears = true;
-  } else {
-    // Remove years that are no longer available.
-    for (const year of this.visibleYears) {
-      if (!availableYears.has(year)) {
-        this.visibleYears.delete(year);
-      }
-    }
+    const availableYears = new Set(this.analysis.yearlyLines.map((line) => line.year));
 
-    // Newly available years are visible by default.
-    for (const year of availableYears) {
-      if (!this.knownYears.has(year)) {
+    if (!this.initializedYears) {
+      // Initially show all available years.
+      for (const year of availableYears) {
         this.visibleYears.add(year);
       }
-    }
-  }
 
-  this.knownYears = availableYears;
-}
+      this.initializedYears = true;
+    } else {
+      // Remove years that are no longer available.
+      for (const year of this.visibleYears) {
+        if (!availableYears.has(year)) {
+          this.visibleYears.delete(year);
+        }
+      }
+
+      // Newly available years are visible by default.
+      for (const year of availableYears) {
+        if (!this.knownYears.has(year)) {
+          this.visibleYears.add(year);
+        }
+      }
+    }
+
+    this.knownYears = availableYears;
+  }
 
   private updateChart(): void {
     if (!this.chart || !this.analysis) {
@@ -146,21 +145,17 @@ private knownYears = new Set<number>();
     const analysis = this.analysis;
 
     this.syncVisibleYears();
-    
+
     this.cdr.markForCheck();
 
     this.visibleYears = new Set(this.visibleYears);
 
     const days = analysis.referenceBand.map((point) => point.day);
 
-    const lowerValues = analysis.referenceBand.map(
-      (point) => point.min,
-    );
+    const lowerValues = analysis.referenceBand.map((point) => point.min);
 
     const bandValues = analysis.referenceBand.map((point) =>
-      point.min !== null && point.max !== null
-        ? point.max - point.min
-        : null,
+      point.min !== null && point.max !== null ? point.max - point.min : null,
     );
 
     const series: echarts.SeriesOption[] = [
@@ -168,7 +163,7 @@ private knownYears = new Set<number>();
         name: 'Reference base',
         type: 'line',
         stack: 'reference',
-        data: lowerValues,
+        data: this.referenceVisible ? lowerValues : lowerValues.map(() => null),
         symbol: 'none',
         lineStyle: { opacity: 0 },
         areaStyle: { opacity: 0 },
@@ -179,7 +174,7 @@ private knownYears = new Set<number>();
         name: '2017–2019 range',
         type: 'line',
         stack: 'reference',
-        data: bandValues,
+        data: this.referenceVisible ? bandValues : bandValues.map(() => null),
         symbol: 'none',
         lineStyle: { opacity: 0 },
         areaStyle: {
@@ -207,8 +202,18 @@ private knownYears = new Set<number>();
     ];
 
     const monthNames = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
 
     const isMobile = window.innerWidth <= 768;

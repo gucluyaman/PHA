@@ -2,8 +2,7 @@
   <div #chartElement class="mortality-chart"></div>
 
   <aside class="year-filter" aria-label="Year selection">
-    
-
+    <div class="year-filter-title">{{ language === 'tr' ? 'Yılları seçin' : 'Select years' }}</div>
     <div class="year-options">
       @for (line of sortedYearlyLines; track line.year) {
         <label class="year-option">
@@ -12,17 +11,19 @@
             [checked]="isYearVisible(line.year)"
             (change)="toggleYear(line.year, $event)"
           />
-          <span
-            class="year-color"
-            [style.background-color]="getYearColor(line.year)"
-          ></span>
+          <span class="year-color" [style.background-color]="getYearColor(line.year)"></span>
           <span class="year-label">{{ line.year }}</span>
         </label>
       }
+      <label class="year-option">
+        <input type="checkbox" [checked]="referenceVisible" (change)="toggleReference($event)" />
+        <span class="reference-color"></span>
+        <span class="year-label reference-label">2017–2019</span>
+      </label>
     </div>
-    <div class="reference-key">
-      <span class="reference-color"></span>
-      <span>2017–2019 range</span>
+    <div class="latest-data">
+      <span class="updated-icon">◷</span>
+      {{ language === 'tr' ? 'Son veri: 22 Aralık 2026' : 'Latest data: 22 December 2026' }}
     </div>
   </aside>
 </div>
