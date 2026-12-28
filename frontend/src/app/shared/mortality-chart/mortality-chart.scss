@@ -7,14 +7,3 @@
   width: 100%;
   height: 520px;
 }
-@media (max-width: 768px) {
-  .mortality-chart {
-    height: 420px;
-  }
-}
-
-@media (max-width: 768px) and (orientation: landscape) {
-  .mortality-chart {
-    height: 300px;
-  }
-}
