@@ -1,4 +1,3 @@
-
 import {
   Component,
   signal,
@@ -10,19 +9,17 @@ import {
 
 import { RouterOutlet } from '@angular/router';
 import { DeathData, DailyDeath } from './core/services/death-data';
-import {
-  analyzeCityMortality,
-  analyzeCombinedMortality,
-} from './core/services/mortality-analysis';
+import { analyzeCityMortality, analyzeCombinedMortality } from './core/services/mortality-analysis';
 import { MortalityChart } from './shared/mortality-chart/mortality-chart';
 
-function buildSparklinePath(
-  records: DailyDeath[],
-  endDate: string,
-): string {
-  const dailyValues = new Map(
-    records.map((record) => [record.date, record.deaths]),
-  );
+declare global {
+  interface Window {
+    gtag?: (command: 'event', eventName: string, eventParams?: Record<string, string>) => void;
+  }
+}
+
+function buildSparklinePath(records: DailyDeath[], endDate: string): string {
+  const dailyValues = new Map(records.map((record) => [record.date, record.deaths]));
 
   const end = new Date(`${endDate}T00:00:00Z`);
   const averages: (number | null)[] = [];
@@ -49,16 +46,12 @@ function buildSparklinePath(
 
     if (offset >= -89) {
       averages.push(
-        windowValues.length === 7
-          ? windowValues.reduce((sum, value) => sum + value, 0) / 7
-          : null,
+        windowValues.length === 7 ? windowValues.reduce((sum, value) => sum + value, 0) / 7 : null,
       );
     }
   }
 
-  const validValues = averages.filter(
-    (value): value is number => value !== null,
-  );
+  const validValues = averages.filter((value): value is number => value !== null);
 
   if (validValues.length < 2) {
     return '';
@@ -94,6 +87,12 @@ function buildSparklinePath(
 export class App implements OnInit {
   private readonly deathData = inject(DeathData);
 
+  private trackEvent(eventName: string, params: Record<string, string>): void {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', eventName, params);
+    }
+  }
+
   protected readonly cities = [
     'Denizli',
     'İzmir',
@@ -109,14 +108,19 @@ export class App implements OnInit {
 
   protected readonly selectedView = signal('Combined Mortality');
   protected readonly language = signal<'en' | 'tr'>(
-    typeof navigator !== 'undefined' &&
-    navigator.language.toLowerCase().startsWith('tr')
+    typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('tr')
       ? 'tr'
       : 'en',
   );
 
   protected toggleLanguage(): void {
-    this.language.update((current) => current === 'en' ? 'tr' : 'en');
+    const nextLanguage = this.language() === 'en' ? 'tr' : 'en';
+
+    this.language.set(nextLanguage);
+
+    this.trackEvent('language_changed', {
+      language: nextLanguage,
+    });
   }
 
   protected readonly totalDeaths = computed(() =>
@@ -158,18 +162,14 @@ export class App implements OnInit {
     const combinedRecords: DailyDeath[] = [];
 
     for (const [date, dayRecords] of dailyGroups) {
-      const availableCities = new Set(
-        dayRecords.map((record) => record.city),
-      );
+      const availableCities = new Set(dayRecords.map((record) => record.city));
 
       if (this.cities.every((city) => availableCities.has(city))) {
         combinedRecords.push({
           city: 'Combined Mortality',
           date,
           deaths: this.cities.reduce(
-            (sum, city) =>
-              sum +
-              (dayRecords.find((record) => record.city === city)?.deaths ?? 0),
+            (sum, city) => sum + (dayRecords.find((record) => record.city === city)?.deaths ?? 0),
             0,
           ),
         });
@@ -187,15 +187,10 @@ export class App implements OnInit {
 
     const paths: Record<string, string> = {};
 
-    paths['Combined Mortality'] = buildSparklinePath(
-      combinedRecords,
-      endDate,
-    );
+    paths['Combined Mortality'] = buildSparklinePath(combinedRecords, endDate);
 
     for (const city of this.cities) {
-      const cityRecords = data.filter(
-        (record) => record.city === city,
-      );
+      const cityRecords = data.filter((record) => record.city === city);
 
       paths[city] = buildSparklinePath(cityRecords, endDate);
     }
@@ -204,9 +199,16 @@ export class App implements OnInit {
   });
 
   protected selectView(view: string): void {
-    this.selectedView.set(view);
-  }
+    if (this.selectedView() === view) {
+      return;
+    }
 
+    this.selectedView.set(view);
+
+    this.trackEvent('city_selected', {
+      city: view,
+    });
+  }
   ngOnInit(): void {
     this.deathData.getDailyDeaths().subscribe({
       next: (data) => {
@@ -221,9 +223,7 @@ export class App implements OnInit {
 
           const cutoffDate = cutoff.toISOString().slice(0, 10);
 
-          const stableData = data.filter(
-            (record) => record.date < cutoffDate,
-          );
+          const stableData = data.filter((record) => record.date < cutoffDate);
 
           this.records.set(stableData);
         } else {

@@ -98,10 +98,25 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
       this.visibleYears.delete(year);
     }
 
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'year_filter_changed', {
+        year: String(year),
+        visible: String(checked),
+      });
+    }
+
     this.updateChart();
   }
+
   toggleReference(event: Event): void {
     this.referenceVisible = (event.target as HTMLInputElement).checked;
+
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'reference_filter_changed', {
+        visible: String(this.referenceVisible),
+      });
+    }
+
     this.updateChart();
   }
   private syncVisibleYears(): void {
