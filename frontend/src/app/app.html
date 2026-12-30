@@ -28,13 +28,8 @@
         <p class="page-description">
           {{
             language() === 'tr'
-              ? 'Türkiye’de seçilmiş illere ait günlük ölüm verileri.'
-              : 'Daily mortality data from selected cities in Türkiye.'
-          }}
-          {{
-            language() === 'tr'
-              ? 'Günlük ölüm verileri e-Devlet ve belediyelerin internet sitelerinden elde edilmektedir. Toplanan veriler, seçili illerdeki ölüm sayılarını incelemek amacıyla işlenmekte, doğrulanmakta ve analiz edilmektedir.'
-              : 'Daily mortality data is obtained from e-Government services and municipal websites. The collected data is processed, validated and analyzed to examine mortality figures in the selected cities.'
+              ? 'Seçilmiş illere ait günlük ölüm verileri. Belediye kaynaklarından derlenmiştir.'
+              : 'Daily mortality data from selected cities. Data sourced from municipalities.'
           }}
         </p>
       </div>
@@ -85,7 +80,7 @@
           (change)="selectView($any($event.target).value)"
         >
           <option value="Combined Mortality">
-            {{ language() === 'tr' ? 'Birleşik Ölüm Verileri' : 'Combined Mortality' }}
+            {{ language() === 'tr' ? 'Toplam Ölümler' : 'Combined Mortality' }}
           </option>
           @for (city of cities; track city) {
             <option [value]="city">{{ city }}</option>
@@ -107,8 +102,8 @@
           <p class="panel-description">
             {{
               language() === 'tr'
-                ? 'Günlük ölüm sayıları 7 günlük hareketli ortalamalar şeklinde gösterilmektedir. Günlük ölüm sayılarını görmek için fare imlecini grafik üzerindeki bir tarihe getirin. Bir yılın çizgisini vurgulamak için fare imlecini ilgili çizginin üzerine getirin.'
-                : "Daily data is presented as 7-day moving averages. Move the mouse pointer over a date to view daily death counts. Move it over a year's line to highlight that year."
+                ? '7 günlük hareketli ortalama kullanılmıştır. Günlük ve yıllık değerler için grafiğe tıklayın veya dokunun.'
+                : '7-day moving averages are used. Click or tap the chart for daily and yearly values.'
             }}
           </p>
         </div>

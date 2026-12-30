@@ -8,8 +8,6 @@
   align-items: flex-start;
   gap: 18px;
   width: 100%;
-  border-right: 1px solid transparent;
-  position: relative;
   margin-top: 12px;
 }
 
@@ -19,106 +17,6 @@
   height: 520px;
 }
 
-.year-filter {
-  flex: 0 0 115px;
-  padding-top: 0px;
-  max-height: 520px;
-  overflow-y: auto;
-}
-
-.year-options {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.year-option {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-size: 15px;
-  color: #475569;
-  user-select: none;
-}
-
-.year-option input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  cursor: pointer;
-  accent-color: #64748b;
-}
-
-.year-color {
-  width: 18px;
-  height: 6px;
-  flex: 0 0 18px;
-  border-radius: 3px;
-}
-
-.year-label {
-  font-variant-numeric: tabular-nums;
-}
-
-.reference-key {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.3;
-}
-
-.reference-color {
-  flex: 0 0 18px;
-  height: 6px;
-  border-radius: 2px;
-  background: rgba(100, 116, 139, 0.55);
-}
-.reference-label {
-  font-size: 13px;
-}
-
-@media (max-width: 768px) {
-  .chart-layout {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .mortality-chart {
-    width: 100%;
-    flex: none;
-    height: 420px;
-  }
-
-  .year-filter {
-    width: 100%;
-    flex: none;
-    max-height: none;
-    padding-top: 0;
-    overflow: visible;
-  }
-
-  .reference-key {
-    margin-top: 0;
-    margin-bottom: 14px;
-  }
-
-  .year-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 14px;
-    row-gap: 14px;
-  }
-}
-
-@media (max-width: 768px) and (orientation: landscape) {
-  .mortality-chart {
-    height: 300px;
-  }
-}
 .year-filter {
   flex: 0 0 255px;
   box-sizing: border-box;
@@ -160,26 +58,31 @@
   transition:
     border-color 0.2s,
     background 0.2s;
+
+  &:hover {
+    border-color: #b5c9e8;
+    background: #fdfefe;
+  }
+
+  input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #64748b;
+  }
 }
 
-.year-option:hover {
-  border-color: #b5c9e8;
-  background: #fdfefe;
-}
-
-.year-option input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  cursor: pointer;
-  accent-color: #64748b;
-}
-
-.year-color {
+.year-color,
+.reference-color {
   width: 20px;
   height: 6px;
   flex: 0 0 20px;
   border-radius: 4px;
+}
+
+.reference-color {
+  background: #cbd5e1;
 }
 
 .year-label {
@@ -187,17 +90,126 @@
   white-space: nowrap;
 }
 
-.reference-color {
-  width: 20px;
-  height: 6px;
-  flex: 0 0 20px;
-  border-radius: 4px;
-  background: #cbd5e1;
+.reference-label {
+  font-size: 13px;
 }
 
 .latest-data {
-  display: block;
-  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
   font-size: 13px;
   color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .chart-layout {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 4px;
+  }
+
+  .mortality-chart {
+    width: 100%;
+    flex: none;
+    height: 260px;
+  }
+
+  .year-filter {
+    width: 100%;
+    flex: none;
+    max-height: none;
+    overflow: visible;
+    margin-top: -6px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e9edf4;
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+
+  .year-filter-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+  }
+
+  .year-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .year-option {
+    min-height: 36px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border-color: #e9edf4;
+    background: #ffffff;
+    font-size: 13px;
+  }
+
+  .latest-data {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .chart-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch; /* Her iki tarafın yüksekliğini eşitlemek için */
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .mortality-chart {
+    flex: 1;
+    min-width: 0;
+    height: 260px; /* Grafik yüksekliği */
+  }
+
+  .year-filter {
+    flex: 0 0 180px;
+    width: 180px;
+    max-height: 260px; /* Grafik ile birebir aynı yükseklik */
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 0 0 0 12px;
+    margin-top: 0; /* Align-items stretch ve padding-top: 0 ile üst hizayı eşitler */
+    background: transparent;
+    border: 0;
+    border-left: 1px solid #e2e8f0;
+    border-radius: 0;
+  }
+
+  .year-filter-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 2px; /* Grafiğin üst 2,200 çizgisine tam mikro hizalama */
+    margin-bottom: 8px;
+  }
+
+  .year-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .year-option {
+    min-height: 32px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .latest-data {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #64748b;
+  }
 }
