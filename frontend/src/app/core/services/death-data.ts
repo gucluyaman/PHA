@@ -14,7 +14,7 @@ export interface DailyDeath {
 export class DeathData {
   private http = inject(HttpClient);
 
-  private readonly dataUrl = 'data/daily-deaths-6cities.json';
+  private readonly dataUrl = 'data/daily-deaths.json';
 
   getDailyDeaths(): Observable<DailyDeath[]> {
     return this.http.get<DailyDeath[]>(this.dataUrl);

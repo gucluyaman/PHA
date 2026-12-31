@@ -94,12 +94,13 @@ export class App implements OnInit {
   }
 
   protected readonly cities = [
-    'Denizli',
+    'İstanbul',
     'İzmir',
     'Konya',
     'Gaziantep',
-    'Kahramanmaraş',
     'Kocaeli',
+    'Kahramanmaraş',
+    'Denizli',
   ];
 
   protected readonly records = signal<DailyDeath[]>([]);

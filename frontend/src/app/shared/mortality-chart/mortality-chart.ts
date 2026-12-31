@@ -327,8 +327,8 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
           analysis.city === 'Combined Mortality'
             ? [
                 {
-                  start: 440,
-                  end: 2200,
+                  start: 900,
+                  end: 2500,
                   gap: '6%',
                   expandOnClick: true,
                 },
