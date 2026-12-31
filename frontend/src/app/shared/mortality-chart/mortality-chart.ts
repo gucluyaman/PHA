@@ -71,7 +71,7 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['analysis']) {
+    if (changes['analysis'] || changes['language']) {
       this.updateChart();
     }
   }
@@ -216,20 +216,10 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
       })),
     ];
 
-    const monthNames = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
+    const monthNames =
+      this.language === 'tr'
+        ? ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
+        : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     const isMobile = window.innerWidth <= 768;
 
@@ -258,7 +248,7 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
           let html = `<strong>${date} ${monthNames[Number(month) - 1]}</strong>`;
 
           if (reference.min !== null && reference.max !== null) {
-            html += `<br/>Reference: ${Math.round(reference.min)} – ${Math.round(reference.max)}`;
+            html += `<br/>2017–2019: ${Math.round(reference.min)} – ${Math.round(reference.max)}`;
           }
 
           for (const line of analysis.yearlyLines) {
@@ -278,8 +268,8 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
       },
 
       grid: {
-        left: isMobile ? 45 : 55,
-        right: isMobile ? 15 : 25,
+        left: isMobile ? 0 : 45,
+        right: isMobile ? 0 : 5,
         top: 25,
         bottom: 45,
       },
@@ -312,7 +302,7 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
 
             const monthNumber = Number(month);
 
-            if (isMobile && monthNumber % 2 === 0) return '';
+            //if (isMobile && monthNumber % 2 === 0) return '';
 
             return monthNames[monthNumber - 1];
           },

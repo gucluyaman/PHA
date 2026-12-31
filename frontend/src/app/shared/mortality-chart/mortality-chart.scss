@@ -104,6 +104,9 @@
 }
 
 @media (max-width: 768px) {
+  :host {
+    padding-inline: 0;
+  }
   .chart-layout {
     flex-direction: column;
     gap: 0;

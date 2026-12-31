@@ -50,7 +50,7 @@
           [attr.aria-pressed]="selectedView() === 'Combined Mortality'"
         >
           <div class="city-card-top">
-            <h3>{{ language() === 'tr' ? 'Toplam Ölümler' : 'Total Deaths' }}</h3>
+            <h3>{{ language() === 'tr' ? 'Tüm İller' : 'All Cities' }}</h3>
           </div>
         </article>
 
@@ -80,7 +80,7 @@
           (change)="selectView($any($event.target).value)"
         >
           <option value="Combined Mortality">
-            {{ language() === 'tr' ? 'Toplam Ölümler' : 'Combined Mortality' }}
+            {{ language() === 'tr' ? 'Tüm İller' : 'All Cities' }}
           </option>
           @for (city of cities; track city) {
             <option [value]="city">{{ city }}</option>
@@ -94,7 +94,7 @@
         <div>
           <h2>
             @if (selectedView() === 'Combined Mortality') {
-              {{ language() === 'tr' ? 'Toplam Ölümler' : 'Total Deaths' }}
+              {{ language() === 'tr' ? 'Tüm İller' : 'All Cities' }}
             } @else {
               {{ selectedView() }} {{ language() === 'tr' ? 'Ölümleri' : 'Deaths' }}
             }
