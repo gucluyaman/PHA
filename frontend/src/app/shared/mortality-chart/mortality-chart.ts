@@ -326,7 +326,7 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
             : analysis.city === 'Gaziantep'
               ? [
                   {
-                    start: 65,
+                    start: 70,
                     end: 150,
                     gap: '6%',
                     expandOnClick: true,
@@ -335,7 +335,7 @@ export class MortalityChart implements AfterViewInit, OnChanges, OnDestroy {
               : analysis.city === 'Kahramanmaraş'
                 ? [
                     {
-                      start: 50,
+                      start: 60,
                       end: 1820,
                       gap: '6%',
                       expandOnClick: true,
