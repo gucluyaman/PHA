@@ -110,7 +110,7 @@
   .chart-layout {
     flex-direction: column;
     gap: 0;
-    margin-top: 4px;
+    margin-top: 0px;
   }
 
   .mortality-chart {
@@ -166,7 +166,7 @@
     flex-direction: row;
     align-items: stretch; /* Her iki tarafın yüksekliğini eşitlemek için */
     gap: 16px;
-    margin-top: 12px;
+    margin-top: 0px;
   }
 
   .mortality-chart {
@@ -214,5 +214,24 @@
     margin-top: 8px;
     font-size: 11px;
     color: #64748b;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .year-filter {
+    padding: 10px;
+  }
+
+  .year-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .year-option {
+    gap: 6px;
+    padding: 5px 7px;
+  }
+
+  .reference-label {
+    font-size: 12px;
   }
 }

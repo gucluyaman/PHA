@@ -130,7 +130,8 @@
 }
 
 .panel {
-  padding: 23px 24px 18px;
+  padding: 23px 0 18px;
+  box-shadow: none;
 }
 
 .panel-heading,
@@ -246,7 +247,7 @@
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  padding: 24px 2px 0;
+  padding: 24px 0 0;
   color: #a1aaba;
   font-size: 9px;
 }
@@ -267,7 +268,7 @@
 
 @media (max-width: 768px) {
   .main-content {
-    padding: 0 10px 24px;
+    padding: 0 12px 24px;
   }
 
   .page-description,
@@ -300,8 +301,8 @@
     }
 
     select {
-      width: 98%;
-      min-height: 48px;
+      width: 100%;
+      min-height: 42px;
       padding: 0 44px 0 16px;
       border: 1px solid #cbd5e1;
       border-radius: 12px;
@@ -315,8 +316,7 @@
   }
 
   .panel {
-    padding: 6px 12px 0px 2px;
-    border-radius: 12px;
+    padding: 6px 0 0;
   }
 
   .methodology-panel {
@@ -404,5 +404,58 @@
       padding: 4px;
       font-size: 15px;
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .page-heading {
+    padding: 10px 0 10px;
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+    }
+  }
+
+  .page-topbar {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom-width: 1px;
+  }
+
+  .page-description,
+  .panel-description {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .city-selector-section {
+    margin-bottom: 8px;
+
+    .mobile-city-select {
+      gap: 0;
+      margin-bottom: 0;
+
+      // Görünmez, ama ekran okuyucular okumaya devam eder
+      label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      select {
+        min-height: 40px;
+        padding-left: 12px;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  // Seçim kutusu zaten il adını gösteriyor
+  .overview-panel .panel-heading h2 {
+    display: none;
   }
 }
