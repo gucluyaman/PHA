@@ -185,8 +185,9 @@
     margin-top: 0; /* Align-items stretch ve padding-top: 0 ile üst hizayı eşitler */
     background: transparent;
     border: 0;
-    border-left: 1px solid #e2e8f0;
+    /*border-left: 1px solid #e2e8f0;*/
     border-radius: 0;
+    margin-top: 8px;
   }
 
   .year-filter-title {
@@ -194,7 +195,7 @@
     font-weight: 600;
     color: #334155;
     margin-top: 2px; /* Grafiğin üst 2,200 çizgisine tam mikro hizalama */
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
 
   .year-options {
@@ -233,5 +234,48 @@
 
   .reference-label {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .chart-layout {
+    margin-top: 0;
+    gap: 10px;
+  }
+
+  .year-filter {
+    flex: 0 0 200px;
+    width: 200px;
+    max-height: none;
+    overflow: visible;
+    padding-left: 10px;
+  }
+
+  .year-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .year-option {
+    gap: 4px;
+    min-height: 30px;
+    padding: 4px;
+    font-size: 11px;
+  }
+
+  .year-option input {
+    width: 14px;
+    height: 14px;
+  }
+
+  .year-color,
+  .reference-color {
+    width: 10px;
+    flex-basis: 10px;
+  }
+
+  .reference-label {
+    font-size: 11px;
   }
 }
